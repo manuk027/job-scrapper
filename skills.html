@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill & Competency Roadmap - Game Development</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151e2e;
+            --card-hover: #1b263b;
+            --border-color: #243247;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --beginner: #10b981;
+            --beginner-bg: rgba(16, 185, 129, 0.15);
+            --intermediate: #f59e0b;
+            --intermediate-bg: rgba(245, 158, 11, 0.15);
+            --experienced: #ef4444;
+            --experienced-bg: rgba(239, 68, 68, 0.15);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-primary); line-height: 1.5; padding: 28px 20px; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        header { margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        h1 { font-size: 28px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .role-highlight { color: var(--accent); }
+        .header-meta { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+        
+        .progress-container { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .progress-info { font-size: 14px; font-weight: 600; }
+        .progress-bar-bg { width: 280px; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+        .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.3s; }
+
+        .tab-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { padding: 10px 18px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .tab-btn:hover { border-color: var(--accent); background: var(--card-hover); }
+        .tab-btn.active { background: var(--accent); color: #0b0f19; border-color: var(--accent); }
+
+        .search-box { width: 100%; margin-bottom: 20px; }
+        .search-box input { width: 100%; padding: 13px 18px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; color: #fff; font-size: 15px; outline: none; }
+        .search-box input:focus { border-color: var(--accent); }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+        .skill-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s; }
+        .skill-card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--card-hover); }
+        .skill-card.completed { opacity: 0.65; border-color: var(--beginner); }
+        
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 10px; }
+        .level-badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .badge-beginner { background: var(--beginner-bg); color: var(--beginner); border: 1px solid rgba(16, 185, 129, 0.4); }
+        .badge-intermediate { background: var(--intermediate-bg); color: var(--intermediate); border: 1px solid rgba(245, 158, 11, 0.4); }
+        .badge-experienced { background: var(--experienced-bg); color: var(--experienced); border: 1px solid rgba(239, 68, 68, 0.4); }
+
+        .skill-name { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .skill-cat { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+        .skill-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px; }
+        
+        .project-box { background: #0b0f19; border: 1px dashed var(--border-color); border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #e2e8f0; margin-bottom: 16px; }
+        .project-box strong { color: #fbbf24; }
+
+        .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-color); }
+        .checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+        .learn-btn { display: inline-flex; align-items: center; padding: 8px 14px; background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+        .learn-btn:hover { background: var(--accent); color: #0b0f19; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🧠 <span class="role-highlight">Game Development</span> Skill Roadmap</h1>
+                <div class="header-meta">Extracted & categorized into Beginner, Intermediate, and Experienced competencies</div>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                Mastery Tracker: <span id="progressText" style="color: var(--accent);">0 / 0 Completed (0%)</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchTab('ALL')">All Levels</button>
+            <button class="tab-btn" onclick="switchTab('Beginner')">🟢 Beginner</button>
+            <button class="tab-btn" onclick="switchTab('Intermediate')">🟡 Intermediate</button>
+            <button class="tab-btn" onclick="switchTab('Experienced')">🔴 Experienced</button>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Filter skills by keyword, tool, or concept..." oninput="renderFiltered()">
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+
+    <script>
+        const profile = {"role": "Game Development", "total_skills": 20, "beginner_skills": [{"name": "C# Programming Fundamentals", "category": "Core Language", "level": "Beginner", "importance": "Core / Must-Have", "description": "Object-oriented programming, variables, methods, control flow, inheritance, and events used heavily in Unity.", "demand_frequency": "65% of active postings", "learning_url": "https://www.geeksforgeeks.org/c-sharp-programming-language/", "sample_project": "Simple text-based RPG or 2D maze solver"}, {"name": "C++ Core Basics", "category": "Core Language", "level": "Beginner", "importance": "Core / Must-Have", "description": "Pointers, references, memory fundamentals, classes, and standard template library (STL) required for Unreal Engine.", "demand_frequency": "65% of active postings", "learning_url": "https://www.geeksforgeeks.org/c-plus-plus/", "sample_project": "Command-line turn-based battle simulator"}, {"name": "Linear Algebra & Vector Mathematics", "category": "Mathematics", "level": "Beginner", "importance": "Core / Must-Have", "description": "2D/3D vectors, magnitude, normalization, dot product, cross product, and coordinate spaces.", "demand_frequency": "65% of active postings", "learning_url": "https://www.geeksforgeeks.org/vector-mathematics-game-development/", "sample_project": "Trajectory calculator and projectile motion simulation"}, {"name": "Unity Engine Basics", "category": "Game Engine", "level": "Beginner", "importance": "Core / Must-Have", "description": "GameObjects, components, scenes, prefabs, transformations, inspector scripting, and asset pipeline.", "demand_frequency": "65% of active postings", "learning_url": "https://learn.unity.com/", "sample_project": "Complete 2D Flappy Bird or Top-Down Arena Shooter"}, {"name": "2D Physics & Collisions", "category": "Physics", "level": "Beginner", "importance": "Core / Must-Have", "description": "Rigidbodies, box/circle colliders, trigger events, gravity, velocity, and bounce physics.", "demand_frequency": "65% of active postings", "learning_url": "https://docs.unity3d.com/Manual/Physics2DReference.html", "sample_project": "Physics-based 2D Pinball or Pong with bouncy obstacles"}, {"name": "Version Control with Git & Git LFS", "category": "Tools & Workflow", "level": "Beginner", "importance": "Important", "description": "Branching, committing, resolving conflicts, and managing large binary assets (textures, 3D models, audio) via Git LFS.", "demand_frequency": "65% of active postings", "learning_url": "https://www.geeksforgeeks.org/git-tutorial/", "sample_project": "Collaborative GitHub repository with binary asset tracking"}], "intermediate_skills": [{"name": "Unreal Engine & Blueprints", "category": "Game Engine", "level": "Intermediate", "importance": "Core / Must-Have", "description": "Actor lifecycle, visual scripting with Blueprints, C++ actor classes, GameMode, PlayerController, and level streaming.", "demand_frequency": "55% of active postings", "learning_url": "https://dev.epicgames.com/community/learning", "sample_project": "3D Third-Person Character Controller with wall-running & vaulting"}, {"name": "3D Math, Matrices & Quaternions", "category": "Mathematics", "level": "Intermediate", "importance": "Core / Must-Have", "description": "Quaternion rotations, avoiding gimbal lock, matrix transformations, homogeneous coordinates, and spherical interpolation (SLERP).", "demand_frequency": "55% of active postings", "learning_url": "https://www.geeksforgeeks.org/quaternions-and-rotations-in-computer-graphics/", "sample_project": "6-DOF spaceship flight simulation with smooth roll/pitch/yaw"}, {"name": "Shaders & Visual Material Graphs", "category": "Graphics & Rendering", "level": "Intermediate", "importance": "Important", "description": "Unity Shader Graph, Unreal Material Editor, HLSL node basics, UV animations, Fresnel effect, normal mapping, and PBR.", "demand_frequency": "55% of active postings", "learning_url": "https://learn.unity.com/tutorial/shader-graph", "sample_project": "Stylized toon-water shader with depth foam and refraction"}, {"name": "Animation State Machines & IK", "category": "Animation", "level": "Intermediate", "importance": "Important", "description": "Blend trees, animation transitions, root motion, inverse kinematics (foot placement on terrain), and ragdoll physics.", "demand_frequency": "55% of active postings", "learning_url": "https://docs.unity3d.com/Manual/AnimationOverview.html", "sample_project": "Combat animation system with combo branching and hit reactions"}, {"name": "Game AI & Pathfinding (NavMesh & Behavior Trees)", "category": "Artificial Intelligence", "level": "Intermediate", "importance": "Core / Must-Have", "description": "NavMesh agents, A* pathfinding, steering behaviors, finite state machines, and Behavior Trees for enemy decisions.", "demand_frequency": "55% of active postings", "learning_url": "https://www.geeksforgeeks.org/a-search-algorithm/", "sample_project": "Stealth enemy squad with patrol, alert, search, and combat states"}, {"name": "Audio Integration (FMOD / Wwise)", "category": "Audio", "level": "Intermediate", "importance": "Important", "description": "Spatial 3D audio, audio mixers, reverb zones, dynamic music layering, and sound event parameters.", "demand_frequency": "55% of active postings", "learning_url": "https://www.fmod.com/learn", "sample_project": "Dynamic horror game soundscape reacting to player proximity and heart rate"}, {"name": "Memory Management & Object Pooling", "category": "Optimization", "level": "Intermediate", "importance": "Core / Must-Have", "description": "Preventing Garbage Collection spikes, reusing bullets/particles via object pools, and asset loading/unloading (Addressables).", "demand_frequency": "55% of active postings", "learning_url": "https://learn.unity.com/tutorial/introduction-to-object-pooling", "sample_project": "Bullet-hell shooter spawning 10,000 bullets at 60 FPS smoothly"}], "experienced_skills": [{"name": "Custom Game Engine Architecture & Subsystems", "category": "Systems Architecture", "level": "Experienced", "importance": "Advanced / Specialized", "description": "Designing custom game loops, Entity Component Systems (ECS), custom memory allocators, resource caches, and modular subsystems.", "demand_frequency": "45% of senior roles", "learning_url": "https://gameprogrammingpatterns.com/", "sample_project": "Custom lightweight C++ 2D game engine using SDL2 and OpenGL/Vulkan"}, {"name": "Low-Level Graphics APIs (DirectX 12 / Vulkan / Metal)", "category": "Graphics & Rendering", "level": "Experienced", "importance": "Advanced / Specialized", "description": "Command queues, descriptor heaps, pipeline state objects (PSOs), explicit GPU synchronization, and render graphs.", "demand_frequency": "45% of senior roles", "learning_url": "https://vulkan-tutorial.com/", "sample_project": "Forward+ or Deferred Renderer with clustered shadow mapping"}, {"name": "Advanced HLSL/GLSL & Compute Shaders", "category": "Graphics & Rendering", "level": "Experienced", "importance": "Advanced / Specialized", "description": "Writing compute kernels, GPU-driven occlusion culling, GPU particle systems, and ray-marching volumetric clouds.", "demand_frequency": "45% of senior roles", "learning_url": "https://www.geeksforgeeks.org/introduction-to-hlsl-high-level-shading-language/", "sample_project": "GPU-accelerated water fluid simulation using Compute Shaders"}, {"name": "Multiplayer Netcode & Authoritative Synchronization", "category": "Networking", "level": "Experienced", "importance": "Advanced / Specialized", "description": "Client-side prediction, server reconciliation, lag compensation, entity interpolation, bandwidth optimization, and delta compression.", "demand_frequency": "45% of senior roles", "learning_url": "https://gafferongames.com/post/client_server_connection/", "sample_project": "Fast-paced multiplayer arena shooter with 100ms simulated latency"}, {"name": "CPU/GPU Profiling & Bottleneck Resolution", "category": "Optimization", "level": "Experienced", "importance": "Core / Must-Have", "description": "Using RenderDoc, NVIDIA Nsight, Unreal Insights, and Unity Profiler to fix overdraw, draw calls, cache misses, and frame drops.", "demand_frequency": "45% of senior roles", "learning_url": "https://renderdoc.org/", "sample_project": "Optimizing a complex 3D open-world scene from 25 FPS to steady 60+ FPS"}, {"name": "Data-Oriented Technology Stack (DOTS / ECS)", "category": "Architecture & Performance", "level": "Experienced", "importance": "Advanced / Specialized", "description": "Cache locality, SIMD vectorization, Burst Compiler, C# Job System, and entity archetypes for high performance.", "demand_frequency": "45% of senior roles", "learning_url": "https://unity.com/dots", "sample_project": "Flocking simulation with 100,000 autonomous fish/birds in real-time"}, {"name": "Console SDKs & Platform Certification", "category": "Platforms & Deployment", "level": "Experienced", "importance": "Advanced / Specialized", "description": "PlayStation / Xbox / Nintendo Switch SDK integrations, TCR/TRC compliance, memory budgeting, and platform-specific shaders.", "demand_frequency": "45% of senior roles", "learning_url": "https://dev.epicgames.com/", "sample_project": "Cross-platform target build with platform controller mapping and save-game compliance"}], "market_insights": {"top_trending_keywords": ["C++", "Unreal", "JavaScript", "Unity", "AAA Games", "Unreal Engine", "Game Development", "Ai"], "sample_job_openings_analyzed": 75}, "scraped_at": "2026-11-10 19:27:08"};
+        let currentTab = 'ALL';
+        const completedSkills = new Set();
+
+        const allSkills = [
+            ...(profile.beginner_skills || []),
+            ...(profile.intermediate_skills || []),
+            ...(profile.experienced_skills || [])
+        ];
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent.includes(tab) || (tab === 'ALL' && btn.textContent.includes('All')));
+            });
+            renderFiltered();
+        }
+
+        function toggleComplete(name) {
+            if (completedSkills.has(name)) {
+                completedSkills.delete(name);
+            } else {
+                completedSkills.add(name);
+            }
+            updateProgress();
+            renderFiltered();
+        }
+
+        function updateProgress() {
+            const total = allSkills.length;
+            const done = completedSkills.size;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            document.getElementById('progressText').textContent = `${done} / ${total} Skills Mastered (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function renderFiltered() {
+            const grid = document.getElementById('skillsGrid');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = allSkills.filter(s => {
+                const matchTab = (currentTab === 'ALL' || s.level.toLowerCase() === currentTab.toLowerCase());
+                const matchText = !query || `${s.name} ${s.category} ${s.description}`.toLowerCase().includes(query);
+                return matchTab && matchText;
+            });
+
+            grid.innerHTML = '';
+            filtered.forEach(skill => {
+                const isDone = completedSkills.has(skill.name);
+                const badgeClass = `badge-${skill.level.toLowerCase()}`;
+                const card = document.createElement('div');
+                card.className = `skill-card ${isDone ? 'completed' : ''}`;
+
+                const url = skill.learning_url || 'https://www.geeksforgeeks.org/';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-top">
+                            <span class="level-badge ${badgeClass}">${skill.level}</span>
+                            <span style="font-size: 11px; color: #94a3b8;">${skill.demand_frequency || 'High Demand'}</span>
+                        </div>
+                        <h2 class="skill-name">${skill.name}</h2>
+                        <div class="skill-cat">📂 ${skill.category} &bull; ${skill.importance}</div>
+                        <p class="skill-desc">${skill.description}</p>
+                        ${skill.sample_project ? `<div class="project-box"><strong>💡 Recommended Project:</strong> ${skill.sample_project}</div>` : ''}
+                    </div>
+                    <div class="card-bottom">
+                        <label class="checkbox-label">
+                            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleComplete('${skill.name.replace(/'/g, "\\'")}')">
+                            <span>Mastered</span>
+                        </label>
+                        <a href="${url}" target="_blank" rel="noopener noreferrer" class="learn-btn">
+                            Learn Skill &rarr;
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        updateProgress();
+        renderFiltered();
+    </script>
+</body>
+</html>

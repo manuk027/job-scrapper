@@ -1,0 +1,14 @@
+# Local bundled dependencies (install via requirements.txt)
+libs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+job_hunter.log
+*.log
+
+# OS files
+.DS_Store

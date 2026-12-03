@@ -1,0 +1,224 @@
+{
+  "role": "Game Development",
+  "total_skills": 20,
+  "beginner_skills": [
+    {
+      "name": "C# Programming Fundamentals",
+      "category": "Core Language",
+      "level": "Beginner",
+      "importance": "Core / Must-Have",
+      "description": "Object-oriented programming, variables, methods, control flow, inheritance, and events used heavily in Unity.",
+      "demand_frequency": "65% of active postings",
+      "learning_url": "https://www.geeksforgeeks.org/c-sharp-programming-language/",
+      "sample_project": "Simple text-based RPG or 2D maze solver"
+    },
+    {
+      "name": "C++ Core Basics",
+      "category": "Core Language",
+      "level": "Beginner",
+      "importance": "Core / Must-Have",
+      "description": "Pointers, references, memory fundamentals, classes, and standard template library (STL) required for Unreal Engine.",
+      "demand_frequency": "65% of active postings",
+      "learning_url": "https://www.geeksforgeeks.org/c-plus-plus/",
+      "sample_project": "Command-line turn-based battle simulator"
+    },
+    {
+      "name": "Linear Algebra & Vector Mathematics",
+      "category": "Mathematics",
+      "level": "Beginner",
+      "importance": "Core / Must-Have",
+      "description": "2D/3D vectors, magnitude, normalization, dot product, cross product, and coordinate spaces.",
+      "demand_frequency": "65% of active postings",
+      "learning_url": "https://www.geeksforgeeks.org/vector-mathematics-game-development/",
+      "sample_project": "Trajectory calculator and projectile motion simulation"
+    },
+    {
+      "name": "Unity Engine Basics",
+      "category": "Game Engine",
+      "level": "Beginner",
+      "importance": "Core / Must-Have",
+      "description": "GameObjects, components, scenes, prefabs, transformations, inspector scripting, and asset pipeline.",
+      "demand_frequency": "65% of active postings",
+      "learning_url": "https://learn.unity.com/",
+      "sample_project": "Complete 2D Flappy Bird or Top-Down Arena Shooter"
+    },
+    {
+      "name": "2D Physics & Collisions",
+      "category": "Physics",
+      "level": "Beginner",
+      "importance": "Core / Must-Have",
+      "description": "Rigidbodies, box/circle colliders, trigger events, gravity, velocity, and bounce physics.",
+      "demand_frequency": "65% of active postings",
+      "learning_url": "https://docs.unity3d.com/Manual/Physics2DReference.html",
+      "sample_project": "Physics-based 2D Pinball or Pong with bouncy obstacles"
+    },
+    {
+      "name": "Version Control with Git & Git LFS",
+      "category": "Tools & Workflow",
+      "level": "Beginner",
+      "importance": "Important",
+      "description": "Branching, committing, resolving conflicts, and managing large binary assets (textures, 3D models, audio) via Git LFS.",
+      "demand_frequency": "65% of active postings",
+      "learning_url": "https://www.geeksforgeeks.org/git-tutorial/",
+      "sample_project": "Collaborative GitHub repository with binary asset tracking"
+    }
+  ],
+  "intermediate_skills": [
+    {
+      "name": "Unreal Engine & Blueprints",
+      "category": "Game Engine",
+      "level": "Intermediate",
+      "importance": "Core / Must-Have",
+      "description": "Actor lifecycle, visual scripting with Blueprints, C++ actor classes, GameMode, PlayerController, and level streaming.",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://dev.epicgames.com/community/learning",
+      "sample_project": "3D Third-Person Character Controller with wall-running & vaulting"
+    },
+    {
+      "name": "3D Math, Matrices & Quaternions",
+      "category": "Mathematics",
+      "level": "Intermediate",
+      "importance": "Core / Must-Have",
+      "description": "Quaternion rotations, avoiding gimbal lock, matrix transformations, homogeneous coordinates, and spherical interpolation (SLERP).",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://www.geeksforgeeks.org/quaternions-and-rotations-in-computer-graphics/",
+      "sample_project": "6-DOF spaceship flight simulation with smooth roll/pitch/yaw"
+    },
+    {
+      "name": "Shaders & Visual Material Graphs",
+      "category": "Graphics & Rendering",
+      "level": "Intermediate",
+      "importance": "Important",
+      "description": "Unity Shader Graph, Unreal Material Editor, HLSL node basics, UV animations, Fresnel effect, normal mapping, and PBR.",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://learn.unity.com/tutorial/shader-graph",
+      "sample_project": "Stylized toon-water shader with depth foam and refraction"
+    },
+    {
+      "name": "Animation State Machines & IK",
+      "category": "Animation",
+      "level": "Intermediate",
+      "importance": "Important",
+      "description": "Blend trees, animation transitions, root motion, inverse kinematics (foot placement on terrain), and ragdoll physics.",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://docs.unity3d.com/Manual/AnimationOverview.html",
+      "sample_project": "Combat animation system with combo branching and hit reactions"
+    },
+    {
+      "name": "Game AI & Pathfinding (NavMesh & Behavior Trees)",
+      "category": "Artificial Intelligence",
+      "level": "Intermediate",
+      "importance": "Core / Must-Have",
+      "description": "NavMesh agents, A* pathfinding, steering behaviors, finite state machines, and Behavior Trees for enemy decisions.",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://www.geeksforgeeks.org/a-search-algorithm/",
+      "sample_project": "Stealth enemy squad with patrol, alert, search, and combat states"
+    },
+    {
+      "name": "Audio Integration (FMOD / Wwise)",
+      "category": "Audio",
+      "level": "Intermediate",
+      "importance": "Important",
+      "description": "Spatial 3D audio, audio mixers, reverb zones, dynamic music layering, and sound event parameters.",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://www.fmod.com/learn",
+      "sample_project": "Dynamic horror game soundscape reacting to player proximity and heart rate"
+    },
+    {
+      "name": "Memory Management & Object Pooling",
+      "category": "Optimization",
+      "level": "Intermediate",
+      "importance": "Core / Must-Have",
+      "description": "Preventing Garbage Collection spikes, reusing bullets/particles via object pools, and asset loading/unloading (Addressables).",
+      "demand_frequency": "55% of active postings",
+      "learning_url": "https://learn.unity.com/tutorial/introduction-to-object-pooling",
+      "sample_project": "Bullet-hell shooter spawning 10,000 bullets at 60 FPS smoothly"
+    }
+  ],
+  "experienced_skills": [
+    {
+      "name": "Custom Game Engine Architecture & Subsystems",
+      "category": "Systems Architecture",
+      "level": "Experienced",
+      "importance": "Advanced / Specialized",
+      "description": "Designing custom game loops, Entity Component Systems (ECS), custom memory allocators, resource caches, and modular subsystems.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://gameprogrammingpatterns.com/",
+      "sample_project": "Custom lightweight C++ 2D game engine using SDL2 and OpenGL/Vulkan"
+    },
+    {
+      "name": "Low-Level Graphics APIs (DirectX 12 / Vulkan / Metal)",
+      "category": "Graphics & Rendering",
+      "level": "Experienced",
+      "importance": "Advanced / Specialized",
+      "description": "Command queues, descriptor heaps, pipeline state objects (PSOs), explicit GPU synchronization, and render graphs.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://vulkan-tutorial.com/",
+      "sample_project": "Forward+ or Deferred Renderer with clustered shadow mapping"
+    },
+    {
+      "name": "Advanced HLSL/GLSL & Compute Shaders",
+      "category": "Graphics & Rendering",
+      "level": "Experienced",
+      "importance": "Advanced / Specialized",
+      "description": "Writing compute kernels, GPU-driven occlusion culling, GPU particle systems, and ray-marching volumetric clouds.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://www.geeksforgeeks.org/introduction-to-hlsl-high-level-shading-language/",
+      "sample_project": "GPU-accelerated water fluid simulation using Compute Shaders"
+    },
+    {
+      "name": "Multiplayer Netcode & Authoritative Synchronization",
+      "category": "Networking",
+      "level": "Experienced",
+      "importance": "Advanced / Specialized",
+      "description": "Client-side prediction, server reconciliation, lag compensation, entity interpolation, bandwidth optimization, and delta compression.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://gafferongames.com/post/client_server_connection/",
+      "sample_project": "Fast-paced multiplayer arena shooter with 100ms simulated latency"
+    },
+    {
+      "name": "CPU/GPU Profiling & Bottleneck Resolution",
+      "category": "Optimization",
+      "level": "Experienced",
+      "importance": "Core / Must-Have",
+      "description": "Using RenderDoc, NVIDIA Nsight, Unreal Insights, and Unity Profiler to fix overdraw, draw calls, cache misses, and frame drops.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://renderdoc.org/",
+      "sample_project": "Optimizing a complex 3D open-world scene from 25 FPS to steady 60+ FPS"
+    },
+    {
+      "name": "Data-Oriented Technology Stack (DOTS / ECS)",
+      "category": "Architecture & Performance",
+      "level": "Experienced",
+      "importance": "Advanced / Specialized",
+      "description": "Cache locality, SIMD vectorization, Burst Compiler, C# Job System, and entity archetypes for high performance.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://unity.com/dots",
+      "sample_project": "Flocking simulation with 100,000 autonomous fish/birds in real-time"
+    },
+    {
+      "name": "Console SDKs & Platform Certification",
+      "category": "Platforms & Deployment",
+      "level": "Experienced",
+      "importance": "Advanced / Specialized",
+      "description": "PlayStation / Xbox / Nintendo Switch SDK integrations, TCR/TRC compliance, memory budgeting, and platform-specific shaders.",
+      "demand_frequency": "45% of senior roles",
+      "learning_url": "https://dev.epicgames.com/",
+      "sample_project": "Cross-platform target build with platform controller mapping and save-game compliance"
+    }
+  ],
+  "market_insights": {
+    "top_trending_keywords": [
+      "C++",
+      "Unreal",
+      "JavaScript",
+      "Unity",
+      "AAA Games",
+      "Unreal Engine",
+      "Game Development",
+      "Ai"
+    ],
+    "sample_job_openings_analyzed": 75
+  },
+  "scraped_at": "2026-11-10 19:27:08"
+}

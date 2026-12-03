@@ -1,117 +1,156 @@
 # Multi-Platform Job and Skill Intelligence Platform
 
-An all-in-one Python platform featuring two engines:
-1. **Job Openings Finder**: Aggregates live openings across 18 platforms with company intelligence, logos, websites, and direct application links.
-2. **Skill Scraper and Competency Roadmap**: Scrapes and categorizes skills, technologies, and projects associated with target roles into Beginner, Intermediate, and Experienced tiers with direct learning links.
+An all-in-one Python CLI and scraping platform that searches **any job title** across **18 job portals and ATS boards**, extracts company intelligence and direct application links, tracks active vs. closed openings, and generates competency skill roadmaps.
 
 ---
 
-## Mode Selection
+## Key Capabilities
 
-When you start the application (`./run.sh` or `python3 job_hunter.py`), choose your desired mode:
-- **`[1] Job Openings Finder`**: Search across 18 job portals with direct apply links.
-  - **Status Selection Prompt**: Filter for **Ongoing / Active Only**, **Closed / Expired Only**, or **All (Both Ongoing & Closed)**.
-- **`[2] Skill Scraper and Competency Roadmap`**: Scrapes skills for a role and separates them by level.
+1. **Universal Job Title Search (`--mode jobs`)**:
+   - Search for **any role or job title** on input (e.g., `"Software Engineer"`, `"Python Developer"`, `"Data Scientist"`, `"Product Manager"`, `"UI/UX Designer"`, `"Game Developer"`, `"QA Engineer"`, `"Business Analyst"`).
+   - Enforces word-boundary and discipline-aware relevance filtering (`scrapers/relevance_filter.py`) so returned openings accurately match the requested role.
+   - Supports filtering by **Active / Ongoing**, **Closed / Expired**, or **All** openings.
+   - Extracts Workplace Type (`Remote`, `Hybrid`, `Onsite`), Salary, Experience, Skills, Company Website, and direct Apply Links.
+2. **Skill Scraper and Competency Roadmap (`--mode skills`)**:
+   - Scrapes and categorizes skills required for a target role into **Beginner**, **Intermediate**, and **Experienced** tiers with portfolio project ideas and learning links.
+3. **Multi-Format Exports**:
+   - Displays formatted tables in the terminal and exports to **CSV**, **JSON**, and interactive **HTML** dashboards.
 
 ---
 
-## Skill Scraper Engine
+## Prerequisites and Setup
 
-When selecting Skill Scraper (e.g. for **Game Development**):
-1. **Live Market Scraping**: Extracts skills actively demanded in current job postings across job boards.
-2. **Level Categorization**: Separates competencies based on prerequisites and industry seniority:
-   - **Beginner**: Foundational syntax, core languages, basic math/physics, essential tooling (e.g., C#, C++ basics, Vector Math, Unity Engine basics, Git).
-   - **Intermediate**: Production engines, frameworks, shaders, state machines, game AI/NavMesh, audio integration (e.g., Unreal Engine & Blueprints, Quaternions, Shader Graph, Behavior Trees, Object Pooling).
-   - **Experienced / Advanced**: Engine architecture, low-level graphics APIs (DirectX 12/Vulkan), compute shaders, authoritative multiplayer netcode, GPU/CPU profiling, DOTS/ECS.
-3. **Manual Level Selection**:
-   - Filter directly for `Beginner`, `Intermediate`, `Experienced`, or view `All Levels`.
-4. **Learning and Project Redirections**:
-   - Every skill includes a direct learning/tutorial link (GeeksforGeeks, official documentation) and a recommended practical project to build.
-5. **Interactive Skill Dashboard (`skills.html`)**:
-   - Tab switcher for levels.
-   - Interactive checklist to track mastery ("Mark as Mastered") with a live progress bar.
+- **Python**: Python 3.9 or higher
+- **Dependencies**: Listed in `requirements.txt` (pre-bundled dependencies can be placed in `./libs`, or installed into your Python environment)
+
+### Installation
+
+```bash
+# 1. Install Python dependencies
+pip install -r requirements.txt
+
+# 2. (Optional) Install Playwright Chromium browser for dynamic Internshala scraping
+playwright install chromium
+```
+
+> Note: If Playwright is not installed or you prefer lightweight HTTP requests, pass `--no-playwright` when running. The included `./run.sh` launcher also automatically adds `./libs` to `PYTHONPATH`.
+
+---
+
+## How to Run
+
+### 1. Quick Start — Search Any Job Title (CLI)
+
+Use `-q` (or `--query` / `--role`) to pass **any job title** you want to search:
+
+```bash
+# Search active Software Engineer jobs in India and export all formats (CSV, JSON, HTML)
+./run.sh -q "Software Engineer" -l "India" --all-formats
+
+# Search Python Developer openings in Bengaluru
+python3 job_hunter.py -q "Python Developer" -l "Bengaluru" --all-formats
+
+# Search Data Scientist jobs (Remote)
+python3 job_hunter.py -q "Data Scientist" -l "Remote" --all-formats
+
+# Search Product Manager roles across both active and closed listings
+python3 job_hunter.py -q "Product Manager" -l "India" --status all --all-formats
+
+# Search Game Developer roles on specific platforms
+python3 job_hunter.py -q "Game Developer" -l "India" -p linkedin,naukri,indeed,instahyre --status all --all-formats
+```
+
+### 2. Interactive Guided Wizard
+
+Run without arguments (or with `-i` / `--interactive`) to enter job titles, locations, platforms, and status interactively:
+
+```bash
+./run.sh
+# or
+python3 job_hunter.py --interactive
+```
+
+The wizard will prompt you for:
+1. **Mode**: `[1] Job Openings Finder` or `[2] Skill Scraper & Competency Roadmap`
+2. **Job Title / Role / Keyword**: Any job title you want to search
+3. **Location**: e.g. `India`, `Bengaluru`, `Remote`, `USA`
+4. **Platforms**: Individual platform numbers/names or `All`
+5. **Results per platform**: A number (e.g. `10`, `25`, `50`) or `all`
+6. **Job Opening Status**: Ongoing/Active Only, Closed/Expired Only, or All
+7. **Export Formats**: HTML dashboard and CSV
+
+### 3. Status Filtering (Active vs. Closed Openings)
+
+```bash
+# Ongoing / Active openings only (default)
+python3 job_hunter.py --mode jobs -q "DevOps Engineer" -l "India" --status active --all-formats
+
+# Closed / Expired openings only
+python3 job_hunter.py --mode jobs -q "DevOps Engineer" -l "India" --status closed --all-formats
+
+# Both Active and Closed openings
+python3 job_hunter.py --mode jobs -q "DevOps Engineer" -l "India" --status all --all-formats
+```
+
+### 4. Skill Scraper Mode
+
+```bash
+# Generate a full competency roadmap (Beginner, Intermediate, Experienced) for a role
+python3 job_hunter.py --mode skills -q "Game Development" --level all --all-formats
+
+# Filter by a specific experience level
+python3 job_hunter.py --mode skills -q "Machine Learning" --level beginner --all-formats
+python3 job_hunter.py --mode skills -q "Game Development" --level experienced --all-formats
+```
+
+---
+
+## Command-Line Arguments Reference
+
+| Flag | Short | Default | Description |
+| :--- | :---: | :---: | :--- |
+| `--mode` | `-m` | `jobs` | Execution mode: `jobs` or `skills` |
+| `--query` / `--role` | `-q` / `-r` | *(required in CLI)* | Any job title / keyword (jobs mode) or target role (skills mode) |
+| `--location` | `-l` | `India` | Target location (e.g. `India`, `Bengaluru`, `Remote`, `USA`) |
+| `--platforms` | `-p` | `all` | Comma-separated platform keys or `all` |
+| `--limit` | — | `all` | Max results per platform (integer or `all`) |
+| `--status` | `-s` | `active` | Opening status: `active`/`ongoing`, `closed`/`expired`, or `all` |
+| `--level` | — | `all` | Skill level for skills mode: `all`, `beginner`, `intermediate`, `experienced` |
+| `--csv` | — | — | Custom output path for CSV export |
+| `--json` | — | — | Custom output path for JSON export |
+| `--html` | — | — | Custom output path for HTML dashboard |
+| `--all-formats` | — | `False` | Export to CSV, JSON, and HTML simultaneously (`jobs.*` or `skills.*`) |
+| `--interactive` | `-i` | `False` | Launch the interactive terminal wizard |
+| `--workers` | — | `8` | Number of concurrent scraper threads |
+| `--no-playwright` | — | `False` | Disable Playwright browser and use HTTP requests fallback |
 
 ---
 
 ## Supported Job Platforms (18 Platforms)
 
-1. LinkedIn
-2. Naukri
-3. Indeed
-4. Instahyre
-5. GeeksforGeeks
-6. TopTech & Game Studios ATS (Riot Games, Roblox, Scopely, Krafton, Bungie, Twitch, Discord, GitLab, Cloudflare, Canonical)
-7. Internshala (Playwright-Powered Dynamic Scraping)
-8. Glassdoor
-9. ZipRecruiter
-10. Remotive
-11. Himalayas
-12. Jobicy
-13. CryptoJobsList
-14. Nodesk
-15. Hacker News (Who is Hiring)
-16. RemoteOK
-17. WeWorkRemotely
-18. Arbeitnow
+| Key | Platform | Key | Platform |
+| :--- | :--- | :--- | :--- |
+| `linkedin` | LinkedIn | `remotive` | Remotive |
+| `naukri` | Naukri | `himalayas` | Himalayas |
+| `indeed` | Indeed | `jobicy` | Jobicy |
+| `instahyre` | Instahyre | `cryptojobs` | CryptoJobsList |
+| `geeksforgeeks` | GeeksforGeeks | `nodesk` | Nodesk |
+| `internshala` | Internshala | `hackernews` | Hacker News (Who is Hiring) |
+| `glassdoor` | Glassdoor | `remoteok` | RemoteOK |
+| `ziprecruiter` | ZipRecruiter | `weworkremotely` | WeWorkRemotely |
+| `toptech` | TopTech & Studios ATS (Greenhouse) | `arbeitnow` | Arbeitnow |
 
 ---
 
-## Quick Start and Usage
+## Output Files
 
-### 1. Interactive Guided Wizard (Recommended)
+- **`jobs.csv` / `jobs.json` / `jobs.html`**: Structured job listings with `Platform`, `Job Role`, `Company`, `Job Location`, `Job Type`, `Workplace Type`, `Salary`, `Experience`, `Skills`, `Status`, `Apply Link`, `Company Website`, `Company Industry`, `Date Posted`, and `Scraped At`.
+- **`skills.csv` / `skills.json` / `skills.html`**: Role competency roadmap organized by `Beginner`, `Intermediate`, and `Experienced` tiers.
+- **`job_hunter.log`**: Diagnostic log file capturing network warnings, HTTP timeouts, or third-party rate-limit messages without cluttering terminal output.
 
-```bash
-./run.sh
-```
-
----
-
-### 2. Skill Scraper CLI Commands
+Open the generated interactive HTML dashboards in your browser:
 
 ```bash
-# Scrape all skills for Game Development across all levels:
-python3 job_hunter.py --mode skills -q "Game Development" --level all --all-formats
-
-# Scrape only Beginner skills for Game Development:
-python3 job_hunter.py --mode skills -q "Game Development" --level beginner
-
-# Scrape only Experienced / Advanced skills for Game Development:
-python3 job_hunter.py --mode skills -q "Game Development" --level experienced
-
-# Open the interactive Skills Roadmap Dashboard:
+open jobs.html
 open skills.html
 ```
-
----
-
-### 3. Job Finder CLI Commands
-
-```bash
-# Search active/ongoing openings across all 18 platforms:
-python3 job_hunter.py --mode jobs -q "Game Developer" -l "India" --status active --limit all --all-formats
-
-# Search closed / expired openings:
-python3 job_hunter.py --mode jobs -q "Game Developer" -l "India" --status closed --all-formats
-
-# Search all openings (both active and closed):
-python3 job_hunter.py --mode jobs -q "Game Developer" -l "India" --status all --all-formats
-
-# Search specific platforms with status filter:
-python3 job_hunter.py --mode jobs -q "Game Developer" -p linkedin,naukri,instahyre --status all
-
-# Disable Playwright headless browser (fallback to HTTP requests):
-python3 job_hunter.py --mode jobs -q "Python" -p internshala --no-playwright
-
-# Open the interactive Job Dashboard:
-open jobs.html
-```
-
----
-
-## Generated Reports and Deliverables
-
-- `jobs.csv` / `jobs.json` / `jobs.html`: Cleanly structured job openings catalog containing Platform, Job Role, Company, Job Location, Job Type, Workplace Type (Remote/Hybrid/Onsite), Salary, Experience, Skills, Status, and Apply Links.
-- `skills_by_role.csv` / `skills_by_role.json`: Dedicated database mapping technical skills, demand frequency, tools, projects, and learning links based on specific game development job roles.
-- `ROLE_SKILLS_CATALOG.md`: Comprehensive reference document organizing competencies and portfolio projects by game dev role.
-- `skills.csv` / `skills.json` / `skills.html`: Competency roadmap and mastery tracking dashboard by level.
-- `REPORT.md` / `REPORT.html`: Formal comprehensive evaluation and data analysis report.
